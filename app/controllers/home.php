@@ -1,7 +1,8 @@
 <?php
 class home{
     public function index(){
-        //require_once '../app/views/home/index.php';
+        $viewname = 'home/index';
+        $title = 'Trang chủ';
         require_once '../app/views/layout/masterlayout.php';
     }
     public function login(){

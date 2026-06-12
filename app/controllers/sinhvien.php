@@ -13,17 +13,20 @@ class sinhvien extends Controller {
     }
 
     public function create() {
-        //trả về view 
-        require_once '../app/views/sinhvien/create.php';
+        $lophocModel = $this->model('lophocModel');
+        $dsLophoc = $lophocModel->getAllLophoc();
+        $this->view('sinhvien/create', ['dsLophoc' => $dsLophoc], 'Thêm sinh viên');
     }
+
     public function store() {
         if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
             $HoTen = $_POST['HoTen'] ?? '';
             $GioiTinh = $_POST['GioiTinh'] ?? '';
             $MSSV = $_POST['MSSV'] ?? '';
+            $id_lophoc = !empty($_POST['id_lophoc']) ? $_POST['id_lophoc'] : null;
 
             $sinhvienModel = $this->model('sinhvienModel');
-            $result = $sinhvienModel->create($HoTen, $GioiTinh, $MSSV);
+            $result = $sinhvienModel->create($HoTen, $GioiTinh, $MSSV, $id_lophoc);
             if ($result) {
                 header('Location: /sinhvien/index');
                 exit();
@@ -37,7 +40,9 @@ class sinhvien extends Controller {
         $sinhvienModel = $this->model('sinhvienModel');
         $sinhvien = $sinhvienModel->getSinhvienById($id);
         if ($sinhvien) {
-            $this->view('sinhvien/edit', ['sinhvien' => $sinhvien], 'Sửa sinh viên');
+            $lophocModel = $this->model('lophocModel');
+            $dsLophoc = $lophocModel->getAllLophoc();
+            $this->view('sinhvien/edit', ['sinhvien' => $sinhvien, 'dsLophoc' => $dsLophoc], 'Sửa sinh viên');
         } else {
             echo "Không tìm thấy sinh viên!";
         }
@@ -48,9 +53,10 @@ class sinhvien extends Controller {
             $HoTen = $_POST['HoTen'] ?? '';
             $GioiTinh = $_POST['GioiTinh'] ?? '';
             $MSSV = $_POST['MSSV'] ?? '';
+            $id_lophoc = !empty($_POST['id_lophoc']) ? $_POST['id_lophoc'] : null;
 
             $sinhvienModel = $this->model('sinhvienModel');
-            $result = $sinhvienModel->update($id, $HoTen, $GioiTinh, $MSSV);
+            $result = $sinhvienModel->update($id, $HoTen, $GioiTinh, $MSSV, $id_lophoc);
             if ($result) {
                 header('Location: /sinhvien/index');
                 exit();

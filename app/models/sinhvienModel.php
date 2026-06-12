@@ -12,12 +12,13 @@
             $stmt -> execute();
             return $stmt -> fetchAll(PDO::FETCH_ASSOC);
         }
-        public function create($HoTen, $GioiTinh, $MSSV) {
-            $query = "INSERT INTO sinhvien (HoTen, GioiTinh, MSSV) VALUES (:HoTen, :GioiTinh, :MSSV)";
+        public function create($HoTen, $GioiTinh, $MSSV, $id_lophoc = null) {
+            $query = "INSERT INTO sinhvien (HoTen, GioiTinh, MSSV, id_lophoc) VALUES (:HoTen, :GioiTinh, :MSSV, :id_lophoc)";
             $stmt = $this -> conn -> prepare($query);
             $stmt -> bindParam(':HoTen', $HoTen);
             $stmt -> bindParam(':GioiTinh', $GioiTinh);
             $stmt -> bindParam(':MSSV', $MSSV);
+            $stmt -> bindParam(':id_lophoc', $id_lophoc);
             try {
                 return $stmt -> execute();
             } catch (PDOException $e) {
@@ -25,7 +26,7 @@
             }
         }
         public function paging ($limit = 5, $offset = 0, $search = ''){
-            $query = "SELECT * FROM sinhvien LIMIT :limit OFFSET :offset ";
+            $query = "SELECT sinhvien.*, lophoc.TenLop FROM sinhvien LEFT JOIN lophoc ON sinhvien.id_lophoc = lophoc.id LIMIT :limit OFFSET :offset ";
             $stmt = $this -> conn -> prepare($query);
             $stmt -> bindParam(':limit', $limit, PDO::PARAM_INT);
             $stmt -> bindParam(':offset', $offset, PDO::PARAM_INT);
@@ -49,12 +50,13 @@
             return $stmt->fetch(PDO::FETCH_ASSOC);
         }
 
-        public function update($id, $HoTen, $GioiTinh, $MSSV) {
-            $query = "UPDATE sinhvien SET HoTen = :HoTen, GioiTinh = :GioiTinh, MSSV = :MSSV WHERE id = :id";
+        public function update($id, $HoTen, $GioiTinh, $MSSV, $id_lophoc = null) {
+            $query = "UPDATE sinhvien SET HoTen = :HoTen, GioiTinh = :GioiTinh, MSSV = :MSSV, id_lophoc = :id_lophoc WHERE id = :id";
             $stmt = $this->conn->prepare($query);
             $stmt->bindParam(':HoTen', $HoTen);
             $stmt->bindParam(':GioiTinh', $GioiTinh);
             $stmt->bindParam(':MSSV', $MSSV);
+            $stmt->bindParam(':id_lophoc', $id_lophoc);
             $stmt->bindParam(':id', $id, PDO::PARAM_INT);
             try {
                 return $stmt->execute();
