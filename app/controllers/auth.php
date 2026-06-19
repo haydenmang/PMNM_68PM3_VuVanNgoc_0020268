@@ -18,4 +18,11 @@
                 }
             }
         }
+        
+        public function logout() {
+            unset($_SESSION['username']);
+            session_destroy();
+            header('Location: /home/login');
+            exit();
+        }
     }

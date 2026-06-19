@@ -36,6 +36,11 @@
         .navbar .nav-links a:hover {
             text-decoration: underline;
         }
+        .navbar .nav-links a.active {
+            font-weight: bold;
+            border-bottom: 2px solid white;
+            padding-bottom: 2px;
+        }
 
         /* Main Content */
         .content {
@@ -178,8 +183,10 @@
     <div class="navbar">
         <div class="logo">QLSV</div>
         <div class="nav-links">
-            <a href="/sinhvien/index">Quản lý sinh viên</a> | 
-            <a href="/lophoc/index">Quản lý lớp học</a>
+            <?php $currentController = explode('/', $viewname ?? 'home/')[0]; ?>
+            <a href="/sinhvien/index" class="<?php echo $currentController === 'sinhvien' ? 'active' : ''; ?>">Quản lý sinh viên</a> | 
+            <a href="/lophoc/index" class="<?php echo $currentController === 'lophoc' ? 'active' : ''; ?>">Quản lý lớp học</a> | 
+            <a href="/auth/logout" style="color: #ffcccc; margin-left: 20px;">Đăng xuất</a>
         </div>
     </div>
 
