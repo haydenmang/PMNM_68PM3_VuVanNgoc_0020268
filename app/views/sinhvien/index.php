@@ -1,11 +1,11 @@
         <h2 class="page-title">Danh sách sinh viên</h2>
         
         <div class="toolbar">
-            <div class="search-form">
-                <input type="text" class="search-input" placeholder="Tìm theo mã sinh viên hoặc tên sinh viên...">
-                <button class="btn btn-blue">Tìm kiếm</button>
-                <button class="btn btn-white">Đặt lại</button>
-            </div>
+            <form action="/sinhvien/index" method="GET" class="search-form">
+                <input type="text" name="keyword" class="search-input" placeholder="Tìm mã, họ tên hoặc lớp..." value="<?php echo htmlspecialchars($search ?? ''); ?>">
+                <button type="submit" class="btn btn-blue">Tìm kiếm</button>
+                <a href="/sinhvien/index" class="btn btn-white">Đặt lại</a>
+            </form>
             <a href="/sinhvien/create" class="btn btn-green">+ Thêm sinh viên</a>
         </div>
 
@@ -26,7 +26,7 @@
                         <td><?php echo $index + 1; ?></td>
                         <td><span class="badge"><?php echo htmlspecialchars($sv['MSSV']); ?></span></td>
                         <td><?php echo htmlspecialchars($sv['HoTen']); ?></td>
-                        <td><?php echo htmlspecialchars($sv['TenLop'] ?? 'Chưa xếp lớp'); ?></td>
+                        <td><?php echo htmlspecialchars(isset($sv['TenLop']) ? $sv['MaLop'] . ' - ' . $sv['TenLop'] : 'Chưa xếp lớp'); ?></td>
                         <td><?php echo htmlspecialchars($sv['GioiTinh']); ?></td>
                         <td> 
                             <div class="action-btns">
@@ -42,9 +42,10 @@
         <div class="pagination">
             <?php
                 $pageSize = 5;
+                $searchParam = !empty($search) ? '?keyword=' . urlencode($search) : '';
                 for($i = 1; $i <= $totalPage; $i++){
                     $offset = ($i - 1) * $pageSize;
-                    echo "<a href='/sinhvien/index/$pageSize/$offset'>$i</a>";
+                    echo "<a href='/sinhvien/index/$pageSize/$offset$searchParam'>$i</a>";
                 }
             ?>
         </div>

@@ -26,16 +26,34 @@
             }
         }
         public function paging ($limit = 5, $offset = 0, $search = ''){
-            $query = "SELECT sinhvien.*, lophoc.TenLop FROM sinhvien LEFT JOIN lophoc ON sinhvien.id_lophoc = lophoc.id LIMIT :limit OFFSET :offset ";
+            $searchParam = '%' . $search . '%';
+            
+            $query = "SELECT sinhvien.*, lophoc.TenLop, lophoc.MaLop FROM sinhvien LEFT JOIN lophoc ON sinhvien.id_lophoc = lophoc.id ";
+            if (!empty($search)) {
+                $query .= "WHERE sinhvien.HoTen LIKE :search OR sinhvien.MSSV LIKE :search OR lophoc.TenLop LIKE :search OR lophoc.MaLop LIKE :search ";
+            }
+            $query .= "LIMIT :limit OFFSET :offset";
+            
             $stmt = $this -> conn -> prepare($query);
+            if (!empty($search)) {
+                $stmt -> bindParam(':search', $searchParam, PDO::PARAM_STR);
+            }
             $stmt -> bindParam(':limit', $limit, PDO::PARAM_INT);
             $stmt -> bindParam(':offset', $offset, PDO::PARAM_INT);
             $stmt -> execute();
             $result = $stmt -> fetchAll(PDO::FETCH_ASSOC);
             
             //Tính tổng số bản ghi
-            $selectAllQuery = $this->conn->query("SELECT COUNT(*) FROM sinhvien");
-            $totalRecord = $selectAllQuery -> fetchColumn();
+            $countQuery = "SELECT COUNT(*) FROM sinhvien LEFT JOIN lophoc ON sinhvien.id_lophoc = lophoc.id ";
+            if (!empty($search)) {
+                $countQuery .= "WHERE sinhvien.HoTen LIKE :search OR sinhvien.MSSV LIKE :search OR lophoc.TenLop LIKE :search OR lophoc.MaLop LIKE :search ";
+            }
+            $stmtCount = $this->conn->prepare($countQuery);
+            if (!empty($search)) {
+                $stmtCount -> bindParam(':search', $searchParam, PDO::PARAM_STR);
+            }
+            $stmtCount->execute();
+            $totalRecord = $stmtCount -> fetchColumn();
 
             $totalPage = ceil($totalRecord / $limit);
             
