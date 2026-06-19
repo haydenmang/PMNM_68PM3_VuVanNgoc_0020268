@@ -6,7 +6,18 @@
         <button class="btn btn-blue">Tìm kiếm</button>
         <button class="btn btn-white">Đặt lại</button>
     </div>
-    <a href="/lophoc/create" class="btn btn-green">+ Thêm lớp học</a>
+    <div style="display: flex; align-items: center; gap: 15px;">
+        <div>
+            <label style="font-size: 14px;">Hiển thị: </label>
+            <select onchange="window.location.href='/lophoc/index/' + this.value + '/0'" style="padding: 5px; border-radius: 4px; border: 1px solid #ccc;">
+                <option value="5" <?php echo ($limit ?? 5) == 5 ? 'selected' : ''; ?>>5</option>
+                <option value="10" <?php echo ($limit ?? 5) == 10 ? 'selected' : ''; ?>>10</option>
+                <option value="20" <?php echo ($limit ?? 5) == 20 ? 'selected' : ''; ?>>20</option>
+                <option value="50" <?php echo ($limit ?? 5) == 50 ? 'selected' : ''; ?>>50</option>
+            </select>
+        </div>
+        <a href="/lophoc/create" class="btn btn-green">+ Thêm lớp học</a>
+    </div>
 </div>
 
 <table>
@@ -39,7 +50,7 @@
 
 <div class="pagination">
     <?php
-        $pageSize = 5;
+        $pageSize = $limit ?? 5;
         for($i = 1; $i <= $totalPage; $i++){
             $offset = ($i - 1) * $pageSize;
             echo "<a href='/lophoc/index/$pageSize/$offset'>$i</a>";

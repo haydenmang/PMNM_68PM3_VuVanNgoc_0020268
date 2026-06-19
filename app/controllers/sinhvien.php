@@ -16,7 +16,8 @@ class sinhvien extends Controller {
             'totalPage' => $totalPage, 
             'search' => $search,
             'orderBy' => $orderBy,
-            'orderDir' => $orderDir
+            'orderDir' => $orderDir,
+            'limit' => $limit
         ], 'Danh sách sinh viên');
     }
 

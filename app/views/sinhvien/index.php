@@ -21,15 +21,30 @@
                 <button type="submit" class="btn btn-blue">Tìm kiếm</button>
                 <a href="/sinhvien/index" class="btn btn-white">Đặt lại</a>
             </form>
-            <a href="/sinhvien/create" class="btn btn-green">+ Thêm sinh viên</a>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div>
+                    <label style="font-size: 14px;">Hiển thị: </label>
+                    <?php 
+                        $sortParamStr = isset($orderBy) ? "?sort=$orderBy&dir=$orderDir" : "?sort=id&dir=DESC";
+                        $searchParamStr = !empty($search) ? '&keyword=' . urlencode($search) : '';
+                    ?>
+                    <select onchange="window.location.href='/sinhvien/index/' + this.value + '/0<?php echo $sortParamStr.$searchParamStr; ?>'" style="padding: 5px; border-radius: 4px; border: 1px solid #ccc;">
+                        <option value="5" <?php echo ($limit ?? 5) == 5 ? 'selected' : ''; ?>>5</option>
+                        <option value="10" <?php echo ($limit ?? 5) == 10 ? 'selected' : ''; ?>>10</option>
+                        <option value="20" <?php echo ($limit ?? 5) == 20 ? 'selected' : ''; ?>>20</option>
+                        <option value="50" <?php echo ($limit ?? 5) == 50 ? 'selected' : ''; ?>>50</option>
+                    </select>
+                </div>
+                <a href="/sinhvien/create" class="btn btn-green">+ Thêm sinh viên</a>
+            </div>
         </div>
 
         <table>
             <thead>
                 <tr>
                     <th>STT</th>
-                    <th><a href="/sinhvien/index<?php echo buildSortUrl('MSSV', $orderBy ?? 'id', $orderDir ?? 'DESC', $search ?? ''); ?>" style="color:white; text-decoration:none;">Mã SV <?php if(isset($orderBy) && $orderBy=='MSSV') echo $orderDir=='ASC'?'▲':'▼'; else echo '↕'; ?></a></th>
-                    <th><a href="/sinhvien/index<?php echo buildSortUrl('HoTen', $orderBy ?? 'id', $orderDir ?? 'DESC', $search ?? ''); ?>" style="color:white; text-decoration:none;">Họ tên <?php if(isset($orderBy) && $orderBy=='HoTen') echo $orderDir=='ASC'?'▲':'▼'; else echo '↕'; ?></a></th>
+                    <th><a href="/sinhvien/index/<?php echo $limit ?? 5; ?>/0<?php echo buildSortUrl('MSSV', $orderBy ?? 'id', $orderDir ?? 'DESC', $search ?? ''); ?>" style="color:white; text-decoration:none;">Mã SV <?php if(isset($orderBy) && $orderBy=='MSSV') echo $orderDir=='ASC'?'▲':'▼'; else echo '↕'; ?></a></th>
+                    <th><a href="/sinhvien/index/<?php echo $limit ?? 5; ?>/0<?php echo buildSortUrl('HoTen', $orderBy ?? 'id', $orderDir ?? 'DESC', $search ?? ''); ?>" style="color:white; text-decoration:none;">Họ tên <?php if(isset($orderBy) && $orderBy=='HoTen') echo $orderDir=='ASC'?'▲':'▼'; else echo '↕'; ?></a></th>
                     <th>Lớp học</th>
                     <th>Giới tính</th>
                     <th>Thao tác</th>
@@ -64,7 +79,7 @@
 
         <div class="pagination">
             <?php
-                $pageSize = 5;
+                $pageSize = $limit ?? 5;
                 $searchParam = !empty($search) ? '&keyword=' . urlencode($search) : '';
                 $sortParam = isset($orderBy) ? "?sort=$orderBy&dir=$orderDir" : "?sort=id&dir=DESC";
                 for($i = 1; $i <= $totalPage; $i++){
