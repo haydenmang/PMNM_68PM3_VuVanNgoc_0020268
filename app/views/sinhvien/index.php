@@ -21,21 +21,29 @@
                 </tr>
             </thead>
             <tbody>
-                <?php foreach($sinhvien as $index => $sv): ?>
+                <?php if(empty($sinhvien)): ?>
                     <tr>
-                        <td><?php echo $index + 1; ?></td>
-                        <td><span class="badge"><?php echo htmlspecialchars($sv['MSSV']); ?></span></td>
-                        <td><?php echo htmlspecialchars($sv['HoTen']); ?></td>
-                        <td><?php echo htmlspecialchars(isset($sv['TenLop']) ? $sv['MaLop'] . ' - ' . $sv['TenLop'] : 'Chưa xếp lớp'); ?></td>
-                        <td><?php echo htmlspecialchars($sv['GioiTinh']); ?></td>
-                        <td> 
-                            <div class="action-btns">
-                                <a href="/sinhvien/edit/<?php echo $sv['id']; ?>" class="btn-edit">Sửa</a>
-                                <a href="/sinhvien/delete/<?php echo $sv['id']; ?>" class="btn-delete" onclick="return confirm('Bạn có chắc chắn muốn xóa sinh viên này?');">Xoá</a>
-                            </div>
+                        <td colspan="6" style="text-align: center; padding: 30px; color: #888;">
+                            Không tìm thấy sinh viên nào phù hợp với từ khóa <strong>"<?php echo htmlspecialchars($search); ?>"</strong>
                         </td>
                     </tr>
-                <?php endforeach; ?>
+                <?php else: ?>
+                    <?php foreach($sinhvien as $index => $sv): ?>
+                        <tr>
+                            <td><?php echo $index + 1; ?></td>
+                            <td><span class="badge"><?php echo htmlspecialchars($sv['MSSV']); ?></span></td>
+                            <td><?php echo htmlspecialchars($sv['HoTen']); ?></td>
+                            <td><?php echo htmlspecialchars(isset($sv['TenLop']) ? $sv['MaLop'] . ' - ' . $sv['TenLop'] : 'Chưa xếp lớp'); ?></td>
+                            <td><?php echo htmlspecialchars($sv['GioiTinh']); ?></td>
+                            <td> 
+                                <div class="action-btns">
+                                    <a href="/sinhvien/edit/<?php echo $sv['id']; ?>" class="btn-edit">Sửa</a>
+                                    <a href="/sinhvien/delete/<?php echo $sv['id']; ?>" class="btn-delete" onclick="return confirm('Bạn có chắc chắn muốn xóa sinh viên này?');">Xoá</a>
+                                </div>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                <?php endif; ?>
             </tbody>
         </table>
 

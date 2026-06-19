@@ -2,7 +2,7 @@
 require_once '../app/core/Controller.php';
 class sinhvien extends Controller {
     public function index($limit = 5, $offset = 0) {
-        $search = $_GET['keyword'] ?? '';
+        $search = isset($_GET['keyword']) ? trim($_GET['keyword']) : '';
         $sinhvienModel = $this->model('sinhvienModel');
         $result = $sinhvienModel -> paging($limit, $offset, $search);
         $sinhvien = $result['sinhvien'];
