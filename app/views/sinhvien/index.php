@@ -1,8 +1,23 @@
+<?php 
+    // Helper function to generate sort URL
+    function buildSortUrl($column, $currentOrderBy, $currentOrderDir, $search) {
+        $dir = ($currentOrderBy === $column && $currentOrderDir === 'ASC') ? 'DESC' : 'ASC';
+        $url = "?sort=$column&dir=$dir";
+        if (!empty($search)) {
+            $url .= "&keyword=" . urlencode($search);
+        }
+        return $url;
+    }
+?>
         <h2 class="page-title">Danh sách sinh viên</h2>
         
         <div class="toolbar">
             <form action="/sinhvien/index" method="GET" class="search-form">
                 <input type="text" name="keyword" class="search-input" placeholder="Tìm mã, họ tên hoặc lớp..." value="<?php echo htmlspecialchars($search ?? ''); ?>">
+                <?php if(isset($orderBy)): ?>
+                    <input type="hidden" name="sort" value="<?php echo htmlspecialchars($orderBy); ?>">
+                    <input type="hidden" name="dir" value="<?php echo htmlspecialchars($orderDir); ?>">
+                <?php endif; ?>
                 <button type="submit" class="btn btn-blue">Tìm kiếm</button>
                 <a href="/sinhvien/index" class="btn btn-white">Đặt lại</a>
             </form>
@@ -13,8 +28,8 @@
             <thead>
                 <tr>
                     <th>STT</th>
-                    <th>Mã SV</th>
-                    <th>Họ tên</th>
+                    <th><a href="/sinhvien/index<?php echo buildSortUrl('MSSV', $orderBy ?? 'id', $orderDir ?? 'DESC', $search ?? ''); ?>" style="color:white; text-decoration:none;">Mã SV <?php if(isset($orderBy) && $orderBy=='MSSV') echo $orderDir=='ASC'?'▲':'▼'; else echo '↕'; ?></a></th>
+                    <th><a href="/sinhvien/index<?php echo buildSortUrl('HoTen', $orderBy ?? 'id', $orderDir ?? 'DESC', $search ?? ''); ?>" style="color:white; text-decoration:none;">Họ tên <?php if(isset($orderBy) && $orderBy=='HoTen') echo $orderDir=='ASC'?'▲':'▼'; else echo '↕'; ?></a></th>
                     <th>Lớp học</th>
                     <th>Giới tính</th>
                     <th>Thao tác</th>
@@ -50,10 +65,11 @@
         <div class="pagination">
             <?php
                 $pageSize = 5;
-                $searchParam = !empty($search) ? '?keyword=' . urlencode($search) : '';
+                $searchParam = !empty($search) ? '&keyword=' . urlencode($search) : '';
+                $sortParam = isset($orderBy) ? "?sort=$orderBy&dir=$orderDir" : "?sort=id&dir=DESC";
                 for($i = 1; $i <= $totalPage; $i++){
                     $offset = ($i - 1) * $pageSize;
-                    echo "<a href='/sinhvien/index/$pageSize/$offset$searchParam'>$i</a>";
+                    echo "<a href='/sinhvien/index/$pageSize/$offset$sortParam$searchParam'>$i</a>";
                 }
             ?>
         </div>

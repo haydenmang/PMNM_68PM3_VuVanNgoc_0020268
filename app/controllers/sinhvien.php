@@ -3,13 +3,21 @@ require_once '../app/core/Controller.php';
 class sinhvien extends Controller {
     public function index($limit = 5, $offset = 0) {
         $search = isset($_GET['keyword']) ? trim($_GET['keyword']) : '';
+        $orderBy = isset($_GET['sort']) ? $_GET['sort'] : 'id';
+        $orderDir = isset($_GET['dir']) ? $_GET['dir'] : 'DESC';
+
         $sinhvienModel = $this->model('sinhvienModel');
-        $result = $sinhvienModel -> paging($limit, $offset, $search);
+        $result = $sinhvienModel -> paging($limit, $offset, $search, $orderBy, $orderDir);
         $sinhvien = $result['sinhvien'];
         $totalPage = $result['totalPage'];
-        //trả về view 
-        //require_once '../app/views/sinhvien/index.php';
-        $this -> view('sinhvien/index', ['sinhvien' => $sinhvien, 'totalPage' => $totalPage, 'search' => $search], 'Danh sách sinh viên');
+        //gọi view và truyền dữ liệu
+        $this -> view('sinhvien/index', [
+            'sinhvien' => $sinhvien, 
+            'totalPage' => $totalPage, 
+            'search' => $search,
+            'orderBy' => $orderBy,
+            'orderDir' => $orderDir
+        ], 'Danh sách sinh viên');
     }
 
     public function create() {

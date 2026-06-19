@@ -25,14 +25,21 @@
                 return false;
             }
         }
-        public function paging ($limit = 5, $offset = 0, $search = ''){
+        public function paging ($limit = 5, $offset = 0, $search = '', $orderBy = 'id', $orderDir = 'DESC'){
             $searchParam = '%' . $search . '%';
             
+            // Validate orderBy and orderDir to prevent SQL injection
+            $allowedOrderBy = ['id', 'MSSV', 'HoTen', 'TenLop'];
+            if (!in_array($orderBy, $allowedOrderBy)) {
+                $orderBy = 'id';
+            }
+            $orderDir = strtoupper($orderDir) === 'ASC' ? 'ASC' : 'DESC';
+
             $query = "SELECT sinhvien.*, lophoc.TenLop, lophoc.MaLop FROM sinhvien LEFT JOIN lophoc ON sinhvien.id_lophoc = lophoc.id ";
             if (!empty($search)) {
                 $query .= "WHERE sinhvien.HoTen LIKE :search OR sinhvien.MSSV LIKE :search OR lophoc.TenLop LIKE :search OR lophoc.MaLop LIKE :search ";
             }
-            $query .= "LIMIT :limit OFFSET :offset";
+            $query .= "ORDER BY $orderBy $orderDir LIMIT :limit OFFSET :offset";
             
             $stmt = $this -> conn -> prepare($query);
             if (!empty($search)) {
